@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AdventOfCode2026.csproj" />
+  <Project Path="Shared/Shared.csproj" />
+</Solution>
