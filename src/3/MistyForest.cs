@@ -96,4 +96,13 @@ public enum ForestTile
     Tree
 }
 
-public record struct TileDescription(ForestTile Content, int X, int Y);
+public record struct TileDescription(ForestTile Content, int X, int Y)
+{
+    public readonly double Distance(TileDescription other)
+    {
+        return Math.Sqrt(
+            Math.Pow(X - other.X, 2) + 
+            Math.Pow(Y - other.Y, 2)
+        );
+    }
+};
