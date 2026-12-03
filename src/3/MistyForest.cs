@@ -46,10 +46,10 @@ public class MistyForest
         {
             for (int xx = 0; xx < Width; xx++)
             {
-                ForestTile content = this[yy, xx];
+                ForestTile content = this[xx, yy];
                 if (content == ForestTile.Tree)
                 {
-                    yield return new TileDescription(content, yy, xx);
+                    yield return new TileDescription(content, xx, yy);
                 }
             }
         }
