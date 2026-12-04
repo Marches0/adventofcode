@@ -10,6 +10,10 @@ public static class Day4
             .Select(p => new Barcode([.. p.Select(c => c.ToBarcode())]))
             .ToList();
 
+        barcodes = [
+            new Barcode([.. barcodes.SelectMany(b => b.Colours)])
+        ];
+        
         var instructions = barcodes
             .Select(GetInstruction)
             .ToList();
