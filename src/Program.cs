@@ -1,4 +1,4 @@
-﻿using AdventOfCode2026._3;
+﻿using AdventOfCode2026._4;
 
-var a = Day3.Solve("/home/marches/src/adventofcode/src/3/real.txt");
+var a = Day4.Solve("/home/marches/src/adventofcode/src/4/real.txt");
 Console.WriteLine(a);
