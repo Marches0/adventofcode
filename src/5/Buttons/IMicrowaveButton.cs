@@ -3,6 +3,14 @@ namespace AdventOfCode2026._5.Buttons;
 public interface IMicrowaveButton
 {
     int Push(int current);
+
+    int SafePush(int current)
+    {
+        int result = Push(current);
+        return result < 10000
+            ? result
+            : current;
+    }
 }
 
 public class AppendMicrowaveButton : IMicrowaveButton

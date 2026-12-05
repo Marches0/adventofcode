@@ -1,3 +1,5 @@
+using AdventOfCode2026._5.Buttons;
+
 namespace AdventOfCode2026._5;
 
 public static class Day5
@@ -6,6 +8,12 @@ public static class Day5
     {
         FancyMicrowave microwave = FancyMicrowaveParser.Parse(File.ReadAllText(path));
 
+        var results = Part2(microwave);
+        return results.Aggregate(0, (current, next) => current + next);
+    }
+
+    private static IEnumerable<int> Part1(FancyMicrowave microwave)
+    {
         List<int> results = [];
         
         // This covers 1 and 2 presses
@@ -24,11 +32,34 @@ public static class Day5
             results.Add(c);
         }
         
-        results = results
+        return results
             .Distinct()
             .Order()
             .ToList();
-        
-        return results.Aggregate(0, (current, next) => current + next);
+    }
+
+    private static HashSet<int> SeenNumbers = [];
+    
+    private static IEnumerable<int> Part2(FancyMicrowave microwave)
+    {
+        Explore(microwave, 0);
+        return SeenNumbers;
+    }
+
+    private static void Explore(FancyMicrowave microwave, int number)
+    {
+        // Take each button, and explore the number through that.
+        // As soon as we hit a number we've already seen, stop
+        // because we have already explored that path.
+        // Once all paths are explored, we've seen everything.
+        foreach (IMicrowaveButton button in microwave.Buttons)
+        {
+            int next = button.SafePush(number);
+            if (!SeenNumbers.Contains(next))
+            {
+                SeenNumbers.Add(next);
+                Explore(microwave, next);
+            }
+        }
     }
 }
