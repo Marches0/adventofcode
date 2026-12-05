@@ -1,4 +1,4 @@
-using Shared.Linq;
+using AdventOfCode2026.Shared.Linq;
 
 namespace AdventOfCode2026._3;
 

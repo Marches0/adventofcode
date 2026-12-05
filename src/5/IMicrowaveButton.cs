@@ -1,4 +1,4 @@
-namespace AdventOfCode2026._5.Buttons;
+namespace AdventOfCode2026._5;
 
 public interface IMicrowaveButton
 {

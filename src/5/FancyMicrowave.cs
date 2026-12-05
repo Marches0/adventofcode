@@ -1,5 +1,3 @@
-using AdventOfCode2026._5.Buttons;
-
 namespace AdventOfCode2026._5;
 
 public record FancyMicrowave(List<IMicrowaveButton> Buttons);

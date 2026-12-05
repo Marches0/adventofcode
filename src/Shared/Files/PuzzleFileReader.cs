@@ -1,4 +1,4 @@
-namespace Shared.Files;
+namespace AdventOfCode2026.Shared.Files;
 
 public static class PuzzleFileReader
 {

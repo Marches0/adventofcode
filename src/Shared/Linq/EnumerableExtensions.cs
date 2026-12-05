@@ -1,4 +1,4 @@
-namespace Shared.Linq;
+namespace AdventOfCode2026.Shared.Linq;
 
 public static class EnumerableExtensions
 {

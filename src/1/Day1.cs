@@ -1,4 +1,4 @@
-using Shared.Files;
+using AdventOfCode2026.Shared.Files;
 
 namespace AdventOfCode2026._1;
 
