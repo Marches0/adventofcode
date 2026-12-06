@@ -14,6 +14,10 @@ public class Light(int id)
     {
         return Connections.Any(c => c.Id == other.Id);
     }
+
+    public bool IsVertex => Connections.Count == 2;
+    public bool IsEdge => Connections.Count == 3;
+    public bool IsInner => Connections.Count == 4;
     
     public override string ToString() => $"{Id} -> {string.Join(", ", Connections.Select(c => c.Id))}";
 }

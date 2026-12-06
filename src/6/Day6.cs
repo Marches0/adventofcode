@@ -6,9 +6,16 @@ public static class Day6
     {
         List<LightDescription> descriptions = [.. LightDescriptionReader.Read(path)];
         List<Light> lights = LightCreator.Create(descriptions);
-
-        Light middle = MiddleLightFinder.Find(lights);
         
-        return middle.Id;
+        var result = LightCoordinateFinder.FindCoordinate(
+            lights,
+            new LightCoordinate(lights.First(l => l.Id == 1), 47, 30),
+            new LightCoordinate(lights.First(l => l.Id == 2), 29, 59),
+            new LightCoordinate(lights.First(l => l.Id == 3), 56, 35),
+            2026
+        );
+
+        Console.WriteLine(result);
+        return 0;
     }
 }
