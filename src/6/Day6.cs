@@ -18,4 +18,9 @@ public static class Day6
         Console.WriteLine(result);
         return 0;
     }
+
+    private static int Part1(List<Light> lights)
+    {
+        return MiddleLightFinder.Find(lights).Id;
+    }
 }
