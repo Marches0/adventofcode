@@ -9,4 +9,9 @@
         <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
         
     </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="SkiaSharp" Version="4.159.0" />
+      <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
+    </ItemGroup>
 </Project>
